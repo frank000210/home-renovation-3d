@@ -318,7 +318,7 @@
     document.getElementById("sidebar-ping-summary").textContent = `5F 含陽台共 ${totalTxt} 坪（主屋 ${mainTxt} 坪 ＋ 後陽台 ${balcTxt} 坪）`;
     document.getElementById("hud-area-badge").textContent = `5F 共 ${totalTxt} 坪`;
     document.getElementById("hud-spec-text").textContent =
-      `主屋 ${mainTxt} 坪 ＋ 後陽台 ${balcTxt} 坪 · ${winMap[state.optWindow]} · ${entMap[state.optEntry]} · ${bathMap[state.optBath]}`;
+      `主屋 ${mainTxt} 坪 ＋ 後陽台 ${balcTxt} 坪 · ${winMap[state.optWindow]} · ${bathMap[state.optBath]}`;
     document.getElementById("plan-dim-notice").innerHTML =
       `📏 5F 含陽台共 <strong>${totalTxt} 坪</strong>（主屋 ${mainTxt} 坪 ＋ 後陽台 ${balcTxt} 坪），可於「📐 房間尺寸」即時調整公分。`;
     document.getElementById("btn-full-wall-label").textContent = `全高牆 ${(layout.dims.ceilingH / 100).toFixed(2)}m`;

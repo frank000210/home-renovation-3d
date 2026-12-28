@@ -342,7 +342,8 @@
     addWallSegment(root, 0, 0, 0, zStairTop, wExt, H, mats);
     addWallSegment(root, 0, zStairTop, xStair, zStairTop, wInt, H, mats);
     addWallWithOpenings(root, xStair, zStairTop, xStair, zTotal, wInt, H, [
-      { type: "door", start: zStairTop + 0.25, end: zStairTop + 1.15, swing: 1 }
+      // Entry door (90cm) near the window end of the stair-hall / living wall
+      { type: "door", start: zTotal - 1.90, end: zTotal - 1.00, swing: 1 }
     ], mats);
     addWallSegment(root, 0, zStairTop, 0, zTotal, wExt, Math.min(0.65, H), mats);
     addWallSegment(root, 0, zTotal, xStair, zTotal, wExt, Math.min(0.65, H), mats);
@@ -442,18 +443,7 @@
         addSimpleBox(root, xTotal - 0.74, 0.50, xTotal - 0.16, 0.535, zMaster + 0.22, zBathEnd - 0.25, wMat, false);
       }
 
-      // Entryway Coat/Shoe Option
-      const ez1 = zStairTop + 1.40, ez2 = Math.min(zTotal - 0.40, zStairTop + 3.00);
-      const eh = Math.min(2.05, H + 0.2);
-      if (state.optEntry === "shoe_coat") {
-        const mid = ez1 + 0.82;
-        addSimpleBox(root, xStair + 0.06, 0, xStair + 0.46, eh, ez1, mid, mats.whiteMatte);
-        addSimpleBox(root, xStair + 0.06, 0, xStair + 0.46, 0.44, mid, ez2, mats.woodWarm);
-        addSimpleBox(root, xStair + 0.06, 0.44, xStair + 0.10, eh - 0.1, mid, ez2, mats.whiteMatte);
-      } else {
-        addSimpleBox(root, xStair + 0.06, 0.45, xStair + 0.10, Math.min(1.65, H), ez1, ez2, mats.woodWarm);
-        addSimpleBox(root, xStair + 0.06, 0, xStair + 0.40, 0.42, ez1 + 0.1, ez2 - 0.1, mats.woodWarm);
-      }
+      // Entryway built-in cabinet removed: entry door now sits on this wall.
 
       // Window Option (Living Room Big Window)
       const wx1 = xStair + 0.55, wx2 = x2 - 0.35, wz1 = zTotal - 0.60, wz2 = zTotal - 0.08;
